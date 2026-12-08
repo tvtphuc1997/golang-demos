@@ -1,0 +1,89 @@
+
+@baseUrl = http://localhost:8080/api/v1
+@token = paste-token-here
+
+### Health check
+GET http://localhost:8080/healthz
+
+### Register
+POST {{baseUrl}}/auth/register
+Content-Type: application/json
+
+{
+  "name": "Demo User",
+  "email": "demo@example.com",
+  "password": "password123",
+  "currency": "VND"
+}
+
+### Login
+POST {{baseUrl}}/auth/login
+Content-Type: application/json
+
+{
+  "email": "demo@example.com",
+  "password": "password123"
+}
+
+### Current user
+GET {{baseUrl}}/auth/me
+Authorization: Bearer {{token}}
+
+### Accounts
+GET {{baseUrl}}/accounts
+Authorization: Bearer {{token}}
+
+### Create account
+POST {{baseUrl}}/accounts
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "name": "Wallet",
+  "type": "cash",
+  "openingBalance": 500000
+}
+
+### Expense categories
+GET {{baseUrl}}/categories?type=expense
+Authorization: Bearer {{token}}
+
+### Create transaction (use ids from the responses above)
+POST {{baseUrl}}/transactions
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "accountId": "ACCOUNT_ID",
+  "categoryId": "CATEGORY_ID",
+  "amount": 45000,
+  "date": "2026-12-08",
+  "note": "Lunch"
+}
+
+### List transactions
+GET {{baseUrl}}/transactions?from=2026-12-01&to=2026-12-31&page=1&limit=20
+Authorization: Bearer {{token}}
+
+### Create budget
+POST {{baseUrl}}/budgets
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "categoryId": "CATEGORY_ID",
+  "month": "2026-12",
+  "amount": 3000000
+}
+
+### Budgets of a month
+GET {{baseUrl}}/budgets?month=2026-12
+Authorization: Bearer {{token}}
+
+### Dashboard
+GET {{baseUrl}}/dashboard?month=2026-12
+Authorization: Bearer {{token}}
+
+### Income/expense trend (period = week | month | year)
+GET {{baseUrl}}/dashboard/trend?month=2026-12&period=month
+Authorization: Bearer {{token}}

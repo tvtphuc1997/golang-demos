@@ -1,0 +1,132 @@
+:host {
+  display: grid;
+  grid-template-columns: 1.05fr 1fr;
+  min-height: 100vh;
+
+  @media (max-width: 900px) {
+    grid-template-columns: 1fr;
+  }
+}
+
+.brand-panel {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 48px 56px;
+  overflow: hidden;
+
+  @media (max-width: 900px) {
+    display: none;
+  }
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-family: var(--fm-font-display);
+  font-size: 1.5rem;
+  font-weight: 500;
+}
+
+.pitch {
+  position: relative;
+  z-index: 1;
+  max-width: 460px;
+
+  .rule {
+    display: block;
+    width: 48px;
+    height: 2px;
+    margin-bottom: 28px;
+    background: var(--fm-brass-soft);
+  }
+
+  h2 {
+    font-family: var(--fm-font-display);
+    font-size: 3rem;
+    font-weight: 400;
+    font-optical-sizing: auto;
+    line-height: 1.08;
+    letter-spacing: -0.03em;
+  }
+
+  p {
+    margin: 20px 0 32px;
+    font-size: 1.05rem;
+    line-height: 1.6;
+    color: var(--fm-ink-muted);
+  }
+
+  ul {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  li {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  mat-icon {
+    display: grid;
+    place-items: center;
+    width: 24px;
+    height: 24px;
+    font-size: 16px;
+    border: 1px solid rgb(232 201 138 / 0.5);
+    border-radius: 50%;
+    color: var(--fm-brass-soft);
+  }
+}
+
+.glyph {
+  position: absolute;
+  top: 50%;
+  right: 48px;
+  transform: translateY(-62%);
+  font-family: var(--fm-font-display);
+  font-size: 340px;
+  font-weight: 300;
+  line-height: 1;
+  color: transparent;
+  -webkit-text-stroke: 1.5px rgb(232 201 138 / 0.22);
+  pointer-events: none;
+  user-select: none;
+}
+
+.form-panel {
+  position: relative;
+  display: grid;
+  place-items: center;
+  padding: 32px 20px;
+}
+
+.language {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+}
+
+.card {
+  width: 100%;
+  max-width: 400px;
+  animation: fm-fade-up 400ms var(--fm-ease) both;
+
+  h1 {
+    font-family: var(--fm-font-display);
+    font-size: 2.2rem;
+    font-weight: 500;
+    letter-spacing: -0.02em;
+  }
+
+  > p {
+    margin: 8px 0 28px;
+  }
+}

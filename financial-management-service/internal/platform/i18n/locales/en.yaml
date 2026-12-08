@@ -1,0 +1,69 @@
+internal: Something went wrong, please try again.
+
+route:
+  not_found: Route not found.
+
+auth:
+  email_taken: This email is already registered.
+  invalid_credentials: Invalid email or password.
+  missing_token: You are not logged in.
+  invalid_token: Your session is invalid or has expired.
+
+user:
+  not_found: User not found.
+
+account:
+  not_found: Account not found.
+  has_transactions: This account has {count} transaction(s). Archive it instead.
+
+category:
+  not_found: Category not found.
+  in_use: This category is used by {count} transaction(s). Change or delete them first.
+  name_required: Enter a name in at least one language.
+  name_too_long: "A category name can have at most {max} characters."
+  name_language: "Names can only be given in English (en) or Vietnamese (vi), not \"{lang}\"."
+  default:
+    food_drinks: Food & Drinks
+    transport: Transport
+    shopping: Shopping
+    bills_utilities: Bills & Utilities
+    housing: Housing
+    entertainment: Entertainment
+    health: Health
+    education: Education
+    other_expense: Other expense
+    salary: Salary
+    bonus: Bonus
+    investment: Investment
+    gift: Gift
+    other_income: Other income
+
+transaction:
+  not_found: Transaction not found.
+
+budget:
+  not_found: Budget not found.
+  exists: This category already has a budget for this month.
+  expense_only: Budgets can only be set for expense categories.
+
+input:
+  date: "{field} must use the format YYYY-MM-DD."
+  month: "{field} must use the format YYYY-MM."
+  id: "{field} is not a valid id."
+  body_required: The request body is required.
+  too_large: "The request is too large (the limit is {max} KB)."
+  malformed: "The request is malformed: check the field names and types."
+
+validation:
+  required: "{field} is required."
+  email: "{field} must be a valid email address."
+  min_text: "{field} must be at least {param} characters."
+  min: "{field} must be at least {param}."
+  max_text: "{field} must be at most {param} characters."
+  max: "{field} must be at most {param}."
+  len: "{field} must be exactly {param} characters."
+  gt: "{field} must be greater than {param}."
+  oneof: "{field} must be one of: {param}."
+  hexcolor: "{field} must be a hex color such as #2F6690."
+  datetime: "{field} must use the format {param}."
+  invalid: "{field} is invalid."

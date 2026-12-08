@@ -1,0 +1,43 @@
+<div class="fm-page">
+  <header class="fm-page-header">
+    <div>
+      <h1>{{ 'nav.accounts' | t }}</h1>
+      <p>{{ 'accounts.subtitle' | t }}</p>
+    </div>
+    <button mat-flat-button (click)="openForm()">
+      <mat-icon>add</mat-icon>
+      {{ 'accounts.new' | t }}
+    </button>
+  </header>
+
+  <section class="total fm-card fm-ink-panel">
+    <span class="fm-eyebrow">{{ 'accounts.totalBalance' | t }}</span>
+    <strong class="fm-figure">{{ store.totalBalance() | money }}</strong>
+    <span class="fm-muted">{{ 'accounts.activeCount' | t: { count: store.active().length } }}</span>
+  </section>
+
+  @if (store.loading() && store.items().length === 0) {
+    <app-skeleton [count]="3" height="140px" />
+  } @else if (store.items().length === 0) {
+    <div class="fm-card">
+      <app-empty-state
+        icon="account_balance_wallet"
+        [title]="'accounts.emptyTitle' | t"
+        [message]="'accounts.emptyMessage' | t"
+      >
+        <button mat-flat-button (click)="openForm()">{{ 'accounts.addFirst' | t }}</button>
+      </app-empty-state>
+    </div>
+  } @else {
+    <div class="fm-grid">
+      @for (account of store.items(); track account.id) {
+        <app-account-card
+          [account]="account"
+          [style.--accent]="account.color"
+          (edit)="openForm($event)"
+          (remove)="remove($event)"
+        />
+      }
+    </div>
+  }
+</div>

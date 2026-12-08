@@ -1,0 +1,43 @@
+:root {
+  --fm-bg: light-dark(#f3efe7, #0f1214);
+  --fm-card: light-dark(#fffdf8, #171b1e);
+  --fm-card-hover: light-dark(#ffffff, #1b2024);
+  --fm-border: light-dark(#e3dccd, #262c30);
+  --fm-text: light-dark(#1f1d19, #ebe7df);
+  --fm-text-muted: light-dark(#746e63, #9a958b);
+
+  --fm-ink: light-dark(#0f3a46, #12333c);
+  --fm-ink-text: #e9efed;
+  --fm-ink-muted: rgb(233 239 237 / 0.68);
+  --fm-brass: light-dark(#a6761d, #d6a245);
+  --fm-brass-soft: #e8c98a;
+  --fm-sidebar: light-dark(#0f3a46, #0b0f11);
+  --fm-pattern: repeating-linear-gradient(135deg, rgb(255 255 255 / 0.035) 0 1px, transparent 1px 9px);
+
+  --fm-income: light-dark(#2f7a4c, #74c69d);
+  --fm-expense: light-dark(#b03a2e, #ef8f7f);
+  --fm-warning: light-dark(#b7791f, #e3b45a);
+  --fm-accent: var(--mat-sys-primary);
+
+  --fm-font-ui: 'Instrument Sans', system-ui, sans-serif;
+  --fm-font-display: 'Fraunces', Georgia, serif;
+
+  --fm-radius-sm: 8px;
+  --fm-radius: 14px;
+  --fm-radius-lg: 20px;
+
+  --fm-space-1: 4px;
+  --fm-space-2: 8px;
+  --fm-space-3: 12px;
+  --fm-space-4: 16px;
+  --fm-space-5: 24px;
+  --fm-space-6: 32px;
+
+  --fm-shadow: 0 1px 1px rgb(60 42 10 / 0.04), 0 2px 10px rgb(60 42 10 / 0.04);
+  --fm-shadow-hover: 0 2px 4px rgb(60 42 10 / 0.06), 0 14px 30px rgb(60 42 10 / 0.09);
+  --fm-ease: cubic-bezier(0.2, 0, 0, 1);
+  --fm-transition: 220ms var(--fm-ease);
+
+  --fm-sidebar-width: 244px;
+  --fm-content-max: 1180px;
+}

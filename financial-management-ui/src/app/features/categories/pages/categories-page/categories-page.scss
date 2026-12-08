@@ -1,0 +1,43 @@
+.panel {
+  overflow: hidden;
+}
+
+.content {
+  padding: var(--fm-space-4);
+}
+
+.list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: var(--fm-space-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.row {
+  display: flex;
+  align-items: center;
+  gap: var(--fm-space-3);
+  padding: var(--fm-space-2) var(--fm-space-3);
+  border-radius: var(--fm-radius-sm);
+  transition: background var(--fm-transition);
+
+  &:hover {
+    background: color-mix(in srgb, var(--fm-text) 4%, transparent);
+  }
+
+  .name {
+    flex: 1;
+    font-weight: 500;
+  }
+
+  button {
+    opacity: 0.5;
+    transition: opacity var(--fm-transition);
+  }
+
+  &:hover button {
+    opacity: 1;
+  }
+}

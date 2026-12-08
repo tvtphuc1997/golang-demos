@@ -1,0 +1,90 @@
+<mat-sidenav-container class="container">
+  <mat-sidenav
+    #sidenav
+    class="sidebar"
+    [mode]="isHandset() ? 'over' : 'side'"
+    [opened]="!isHandset()"
+    [fixedInViewport]="isHandset()"
+  >
+    <a class="brand" routerLink="/dashboard" (click)="isHandset() && sidenav.close()">
+      <app-brand-mark [size]="34" />
+      <span>{{ 'app.name' | t }}</span>
+    </a>
+
+    <nav class="nav" [attr.aria-label]="'nav.main' | t">
+      @for (item of navItems; track item.path) {
+        <a
+          class="nav-item"
+          [routerLink]="item.path"
+          routerLinkActive="active"
+          ariaCurrentWhenActive="page"
+          (click)="isHandset() && sidenav.close()"
+        >
+          <mat-icon>{{ item.icon }}</mat-icon>
+          <span>{{ item.label | t }}</span>
+        </a>
+      }
+    </nav>
+  </mat-sidenav>
+
+  <mat-sidenav-content class="content">
+    <header class="topbar">
+      @if (isHandset()) {
+        <button mat-icon-button (click)="sidenav.toggle()" [attr.aria-label]="'shell.openMenu' | t">
+          <mat-icon>menu</mat-icon>
+        </button>
+        <a class="brand topbar-brand" routerLink="/dashboard">
+          <app-brand-mark [size]="28" />
+          <span>{{ 'app.name' | t }}</span>
+        </a>
+      }
+      <span class="spacer"></span>
+
+      <app-language-switcher />
+
+      <button
+        mat-icon-button
+        (click)="theme.toggle()"
+        [matTooltip]="(theme.isDark() ? 'shell.lightMode' : 'shell.darkMode') | t"
+        [attr.aria-label]="(theme.isDark() ? 'shell.lightMode' : 'shell.darkMode') | t"
+      >
+        <mat-icon>{{ theme.isDark() ? 'light_mode' : 'dark_mode' }}</mat-icon>
+      </button>
+
+      <button
+        class="user"
+        [matMenuTriggerFor]="userMenu"
+        [attr.aria-label]="'shell.accountMenu' | t"
+      >
+        <span class="avatar">{{ initials() }}</span>
+        <span class="user-name">{{ auth.currentUser()?.name }}</span>
+        <mat-icon>expand_more</mat-icon>
+      </button>
+      <mat-menu #userMenu="matMenu" xPosition="before">
+        <div class="menu-header">
+          <strong>{{ auth.currentUser()?.name }}</strong>
+          <span class="fm-muted">{{ auth.currentUser()?.email }}</span>
+          <span class="fm-muted">{{ 'shell.currency' | t: { code: auth.currency() } }}</span>
+        </div>
+        <button mat-menu-item (click)="auth.logout()">
+          <mat-icon>logout</mat-icon>
+          {{ 'shell.logout' | t }}
+        </button>
+      </mat-menu>
+    </header>
+
+    <main>
+      <router-outlet />
+    </main>
+
+    <button
+      mat-fab
+      class="fab"
+      (click)="quickAdd()"
+      [matTooltip]="'shell.addTransaction' | t"
+      [attr.aria-label]="'shell.addTransaction' | t"
+    >
+      <mat-icon>add</mat-icon>
+    </button>
+  </mat-sidenav-content>
+</mat-sidenav-container>

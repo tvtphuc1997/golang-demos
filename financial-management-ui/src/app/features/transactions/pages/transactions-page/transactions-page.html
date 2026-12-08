@@ -1,0 +1,150 @@
+<div class="fm-page">
+  <header class="fm-page-header">
+    <div>
+      <h1>{{ 'nav.transactions' | t }}</h1>
+      <p>{{ 'transactions.subtitle' | t }}</p>
+    </div>
+    <div class="fm-actions">
+      <app-month-picker
+        [month]="store.filter().month"
+        (monthChange)="store.setFilter({ month: $event })"
+      />
+      <button
+        mat-stroked-button
+        type="button"
+        class="filter-toggle"
+        aria-controls="transaction-filters"
+        [attr.aria-expanded]="filtersOpen()"
+        [class.active]="filtersOpen()"
+        (click)="filtersOpen.set(!filtersOpen())"
+      >
+        <mat-icon>tune</mat-icon>
+        {{ 'transactions.filters' | t }}
+        @if (activeFilters() > 0) {
+          <span class="filter-count">{{ activeFilters() }}</span>
+        }
+      </button>
+      <button mat-flat-button (click)="openForm()">
+        <mat-icon>add</mat-icon>
+        {{ 'common.add' | t }}
+      </button>
+    </div>
+  </header>
+
+  <section id="transaction-filters" class="filters fm-card" [class.open]="filtersOpen()">
+    <mat-form-field class="search">
+      <mat-icon matPrefix>search</mat-icon>
+      <mat-label>{{ 'transactions.search' | t }}</mat-label>
+      <input matInput [formControl]="search" />
+    </mat-form-field>
+
+    <mat-form-field>
+      <mat-label>{{ 'common.type' | t }}</mat-label>
+      <mat-select [value]="store.filter().type" (selectionChange)="setType($event.value)">
+        <mat-option value="">{{ 'transactions.all' | t }}</mat-option>
+        <mat-option value="expense">{{ 'common.expense' | t }}</mat-option>
+        <mat-option value="income">{{ 'common.income' | t }}</mat-option>
+      </mat-select>
+    </mat-form-field>
+
+    <mat-form-field>
+      <mat-label>{{ 'common.account' | t }}</mat-label>
+      <mat-select
+        [value]="store.filter().accountId"
+        (selectionChange)="store.setFilter({ accountId: $event.value })"
+      >
+        <mat-option value="">{{ 'transactions.allAccounts' | t }}</mat-option>
+        @for (account of accounts.items(); track account.id) {
+          <mat-option [value]="account.id">{{ account.name }}</mat-option>
+        }
+      </mat-select>
+    </mat-form-field>
+
+    <mat-form-field>
+      <mat-label>{{ 'common.category' | t }}</mat-label>
+      <mat-select
+        [value]="store.filter().categoryId"
+        (selectionChange)="store.setFilter({ categoryId: $event.value })"
+      >
+        <mat-option value="">{{ 'transactions.allCategories' | t }}</mat-option>
+        @for (category of filterCategories(); track category.id) {
+          <mat-option [value]="category.id">{{ category.name }}</mat-option>
+        }
+      </mat-select>
+    </mat-form-field>
+
+    @if (store.hasFilters()) {
+      <button mat-button (click)="clearFilters()">
+        <mat-icon>filter_alt_off</mat-icon>
+        {{ 'common.clear' | t }}
+      </button>
+    }
+  </section>
+
+  <section class="summary">
+    <div class="fm-card chip">
+      <span class="fm-muted">{{ 'common.income' | t }}</span>
+      <app-amount [value]="store.pageIncome()" type="income" />
+    </div>
+    <div class="fm-card chip">
+      <span class="fm-muted">{{ 'common.expense' | t }}</span>
+      <app-amount [value]="store.pageExpense()" type="expense" />
+    </div>
+    <span class="fm-muted count">
+      {{ 'transactions.showing' | t: { shown: store.items().length, total: store.total() } }}
+    </span>
+  </section>
+
+  @if (store.loading() && store.items().length === 0) {
+    <app-skeleton [count]="6" />
+  } @else if (store.items().length === 0) {
+    <div class="fm-card">
+      <app-empty-state
+        icon="receipt_long"
+        [title]="'transactions.emptyTitle' | t"
+        [message]="
+          (store.hasFilters() ? 'transactions.emptyFiltered' : 'transactions.emptyMonth') | t
+        "
+      >
+        <button mat-flat-button (click)="openForm()">{{ 'transactions.addOne' | t }}</button>
+      </app-empty-state>
+    </div>
+  } @else {
+    <div class="days" [class.refreshing]="store.loading()">
+      @for (day of store.days(); track day.date) {
+        <section class="day fm-card">
+          <header class="day-header">
+            <strong>{{ formatDay(day.date) }}</strong>
+            <span class="day-totals">
+              @if (day.income) {
+                <app-amount [value]="day.income" type="income" />
+              }
+              @if (day.expense) {
+                <app-amount [value]="day.expense" type="expense" />
+              }
+            </span>
+          </header>
+          @for (transaction of day.items; track transaction.id) {
+            <app-transaction-item
+              [transaction]="transaction"
+              [category]="categories.byId().get(transaction.categoryId)"
+              [account]="accounts.byId().get(transaction.accountId)"
+              (edit)="openForm($event)"
+              (remove)="remove($event)"
+            />
+          }
+        </section>
+      }
+    </div>
+
+    @if (store.total() > store.filter().limit) {
+      <mat-paginator
+        [length]="store.total()"
+        [pageIndex]="store.filter().page - 1"
+        [pageSize]="store.filter().limit"
+        [pageSizeOptions]="[20, 50, 100]"
+        (page)="changePage($event)"
+      />
+    }
+  }
+</div>

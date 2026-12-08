@@ -1,0 +1,30 @@
+<aside class="brand-panel fm-ink-panel">
+  <div class="brand">
+    <app-brand-mark [size]="40" />
+    <span>{{ 'app.name' | t }}</span>
+  </div>
+
+  <div class="pitch">
+    <span class="rule"></span>
+    <h2>{{ 'auth.pitchTitle' | t }}</h2>
+    <p>{{ 'auth.pitchText' | t }}</p>
+    <ul>
+      <li><mat-icon>check</mat-icon>{{ 'auth.pitchAccounts' | t }}</li>
+      <li><mat-icon>check</mat-icon>{{ 'auth.pitchCharts' | t }}</li>
+      <li><mat-icon>check</mat-icon>{{ 'auth.pitchBudgets' | t }}</li>
+    </ul>
+  </div>
+
+  <span class="glyph" aria-hidden="true">đ</span>
+</aside>
+
+<main class="form-panel">
+  <app-language-switcher class="language" />
+  <div class="card">
+    <h1>{{ title() }}</h1>
+    @if (subtitle()) {
+      <p class="fm-muted">{{ subtitle() }}</p>
+    }
+    <ng-content />
+  </div>
+</main>

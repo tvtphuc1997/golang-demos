@@ -1,0 +1,80 @@
+<h2 mat-dialog-title>{{ (isEdit ? 'categories.editTitle' : 'categories.newTitle') | t }}</h2>
+
+<form [formGroup]="form" (ngSubmit)="submit()">
+  <mat-dialog-content>
+    <div class="fm-form">
+      <div class="preview">
+        <app-icon-bubble
+          [icon]="form.controls.icon.value"
+          [color]="form.controls.color.value"
+          [size]="48"
+        />
+        <div class="names" formGroupName="names">
+          @for (language of languages; track language.code; let first = $first) {
+            <mat-form-field class="name" subscriptSizing="dynamic">
+              <mat-label>{{ 'categories.nameIn' | t: { language: language.label } }}</mat-label>
+              <input
+                matInput
+                [formControlName]="language.code"
+                maxlength="50"
+                [placeholder]="placeholders[language.code]"
+                [attr.cdkFocusInitial]="first ? '' : null"
+                (input)="form.controls.names.markAsTouched()"
+              />
+            </mat-form-field>
+          }
+          @if (form.controls.names.touched && form.controls.names.hasError('required')) {
+            <p class="names-note error" role="alert">{{ 'categories.namesRequired' | t }}</p>
+          } @else {
+            <p class="names-note">{{ 'categories.namesHint' | t }}</p>
+          }
+        </div>
+      </div>
+
+      <mat-button-toggle-group
+        formControlName="type"
+        [attr.aria-label]="'categories.typeLabel' | t"
+        class="fm-full-width"
+      >
+        <mat-button-toggle value="expense" class="fm-full-width">{{
+          'common.expense' | t
+        }}</mat-button-toggle>
+        <mat-button-toggle value="income" class="fm-full-width">{{
+          'common.income' | t
+        }}</mat-button-toggle>
+      </mat-button-toggle-group>
+
+      <div>
+        <span class="fm-field-label">{{ 'common.icon' | t }}</span>
+        <div class="icons">
+          @for (icon of icons; track icon) {
+            <button
+              type="button"
+              class="icon-option"
+              [class.selected]="icon === form.controls.icon.value"
+              [attr.aria-label]="icon"
+              (click)="form.controls.icon.setValue(icon)"
+            >
+              <mat-icon>{{ icon }}</mat-icon>
+            </button>
+          }
+        </div>
+      </div>
+
+      <div>
+        <span class="fm-field-label">{{ 'common.color' | t }}</span>
+        <app-color-picker
+          [value]="form.controls.color.value"
+          (valueChange)="form.controls.color.setValue($event)"
+        />
+      </div>
+    </div>
+  </mat-dialog-content>
+
+  <mat-dialog-actions align="end">
+    <button mat-button type="button" mat-dialog-close>{{ 'common.cancel' | t }}</button>
+    <button mat-flat-button type="submit" [disabled]="saving()">
+      {{ (saving() ? 'common.saving' : 'common.save') | t }}
+    </button>
+  </mat-dialog-actions>
+</form>

@@ -1,0 +1,69 @@
+internal: Đã có lỗi xảy ra, vui lòng thử lại.
+
+route:
+  not_found: Không tìm thấy đường dẫn.
+
+auth:
+  email_taken: Email này đã được đăng ký.
+  invalid_credentials: Email hoặc mật khẩu không đúng.
+  missing_token: Bạn chưa đăng nhập.
+  invalid_token: Phiên đăng nhập không hợp lệ hoặc đã hết hạn.
+
+user:
+  not_found: Không tìm thấy người dùng.
+
+account:
+  not_found: Không tìm thấy tài khoản.
+  has_transactions: Tài khoản này có {count} giao dịch. Hãy lưu trữ thay vì xóa.
+
+category:
+  not_found: Không tìm thấy danh mục.
+  in_use: Danh mục này đang được dùng bởi {count} giao dịch. Hãy đổi hoặc xóa các giao dịch đó trước.
+  name_required: Hãy nhập tên bằng ít nhất một ngôn ngữ.
+  name_too_long: "Tên danh mục chỉ được tối đa {max} ký tự."
+  name_language: "Chỉ có thể đặt tên bằng tiếng Anh (en) hoặc tiếng Việt (vi), không phải \"{lang}\"."
+  default:
+    food_drinks: Ăn uống
+    transport: Di chuyển
+    shopping: Mua sắm
+    bills_utilities: Hóa đơn & Tiện ích
+    housing: Nhà ở
+    entertainment: Giải trí
+    health: Sức khỏe
+    education: Giáo dục
+    other_expense: Chi tiêu khác
+    salary: Lương
+    bonus: Thưởng
+    investment: Đầu tư
+    gift: Quà tặng
+    other_income: Thu nhập khác
+
+transaction:
+  not_found: Không tìm thấy giao dịch.
+
+budget:
+  not_found: Không tìm thấy ngân sách.
+  exists: Danh mục này đã có ngân sách cho tháng này.
+  expense_only: Chỉ có thể đặt ngân sách cho danh mục chi tiêu.
+
+input:
+  date: "{field} phải có dạng YYYY-MM-DD."
+  month: "{field} phải có dạng YYYY-MM."
+  id: "{field} không phải là mã hợp lệ."
+  body_required: Yêu cầu thiếu nội dung.
+  too_large: "Yêu cầu quá lớn (tối đa {max} KB)."
+  malformed: "Yêu cầu không hợp lệ: hãy kiểm tra tên và kiểu của các trường."
+
+validation:
+  required: "{field} là bắt buộc."
+  email: "{field} phải là địa chỉ email hợp lệ."
+  min_text: "{field} phải có ít nhất {param} ký tự."
+  min: "{field} phải ít nhất là {param}."
+  max_text: "{field} chỉ được tối đa {param} ký tự."
+  max: "{field} chỉ được tối đa là {param}."
+  len: "{field} phải có đúng {param} ký tự."
+  gt: "{field} phải lớn hơn {param}."
+  oneof: "{field} phải là một trong: {param}."
+  hexcolor: "{field} phải là mã màu hex, ví dụ #2F6690."
+  datetime: "{field} phải có dạng {param}."
+  invalid: "{field} không hợp lệ."

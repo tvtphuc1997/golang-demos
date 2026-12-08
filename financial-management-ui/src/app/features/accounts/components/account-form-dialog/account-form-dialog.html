@@ -1,0 +1,65 @@
+<h2 mat-dialog-title>{{ (isEdit ? 'accounts.editTitle' : 'accounts.newTitle') | t }}</h2>
+
+<form [formGroup]="form" (ngSubmit)="submit()">
+  <mat-dialog-content>
+    <div class="fm-form">
+      <mat-form-field>
+        <mat-label>{{ 'common.name' | t }}</mat-label>
+        <input
+          matInput
+          formControlName="name"
+          [placeholder]="'accounts.namePlaceholder' | t"
+          cdkFocusInitial
+        />
+        @if (form.controls.name.hasError('required')) {
+          <mat-error>{{ 'common.nameRequired' | t }}</mat-error>
+        }
+      </mat-form-field>
+
+      <div class="fm-form-row">
+        <mat-form-field>
+          <mat-label>{{ 'common.type' | t }}</mat-label>
+          <mat-select formControlName="type">
+            @for (type of types; track type.value) {
+              <mat-option [value]="type.value">
+                <mat-icon>{{ type.icon }}</mat-icon>{{ type.label | t }}
+              </mat-option>
+            }
+          </mat-select>
+        </mat-form-field>
+
+        <mat-form-field>
+          <mat-label>{{ 'accounts.openingBalance' | t }}</mat-label>
+          <input
+            matInput
+            formControlName="openingBalance"
+            [appMoneyInput]="data.currency"
+            allowNegative
+          />
+          <span matTextSuffix>{{ data.currency }}</span>
+        </mat-form-field>
+      </div>
+
+      <div>
+        <span class="fm-field-label">{{ 'common.color' | t }}</span>
+        <app-color-picker
+          [value]="form.controls.color.value"
+          (valueChange)="form.controls.color.setValue($event)"
+        />
+      </div>
+
+      @if (isEdit) {
+        <mat-slide-toggle formControlName="archived">
+          {{ 'accounts.archivedToggle' | t }}
+        </mat-slide-toggle>
+      }
+    </div>
+  </mat-dialog-content>
+
+  <mat-dialog-actions align="end">
+    <button mat-button type="button" mat-dialog-close>{{ 'common.cancel' | t }}</button>
+    <button mat-flat-button type="submit" [disabled]="saving()">
+      {{ (saving() ? 'common.saving' : 'common.save') | t }}
+    </button>
+  </mat-dialog-actions>
+</form>

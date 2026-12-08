@@ -1,0 +1,16 @@
+.total {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-bottom: var(--fm-space-5);
+  padding: var(--fm-space-5) var(--fm-space-6);
+
+  .fm-eyebrow {
+    color: var(--fm-ink-muted);
+  }
+
+  strong {
+    font-size: 2.6rem;
+    line-height: 1.1;
+  }
+}

@@ -1,0 +1,92 @@
+<div class="fm-page">
+  <header class="fm-page-header">
+    <div>
+      <h1>{{ 'nav.budgets' | t }}</h1>
+      <p>{{ 'budgets.subtitle' | t }}</p>
+    </div>
+    <div class="fm-actions">
+      <app-month-picker [month]="store.month()" (monthChange)="store.setMonth($event)" />
+      <button mat-flat-button (click)="openForm()">
+        <mat-icon>add</mat-icon>
+        {{ 'budgets.new' | t }}
+      </button>
+    </div>
+  </header>
+
+  @if (store.items().length > 0) {
+    <section class="overall fm-card">
+      <div class="overall-text">
+        <span class="fm-muted fm-eyebrow">{{ 'budgets.spentThisMonth' | t }}</span>
+        <strong class="fm-figure">
+          {{ store.totalSpent() | money }}
+          <span class="fm-muted of">{{
+            'budgets.of' | t: { amount: (store.totalAmount() | money) }
+          }}</span>
+        </strong>
+      </div>
+      <app-progress-bar [value]="overall().spent" [max]="overall().amount" />
+    </section>
+  }
+
+  @if (store.loading() && store.items().length === 0) {
+    <app-skeleton [count]="3" height="120px" />
+  } @else if (store.items().length === 0) {
+    <div class="fm-card">
+      <app-empty-state
+        icon="savings"
+        [title]="'budgets.emptyTitle' | t"
+        [message]="'budgets.emptyMessage' | t"
+      >
+        <button mat-flat-button (click)="openForm()">{{ 'budgets.addOne' | t }}</button>
+      </app-empty-state>
+    </div>
+  } @else {
+    <div class="fm-grid">
+      @for (budget of store.items(); track budget.id) {
+        @let category = categories.byId().get(budget.categoryId);
+        <article class="budget fm-card fm-card--hover" [class]="status(budget)">
+          <header>
+            <app-icon-bubble
+              [icon]="category?.icon ?? 'help'"
+              [color]="category?.color ?? '#5F6B73'"
+            />
+            <strong class="name">{{ category?.name ?? ('common.unknownCategory' | t) }}</strong>
+            <button
+              mat-icon-button
+              [matMenuTriggerFor]="menu"
+              [attr.aria-label]="'common.actions' | t"
+            >
+              <mat-icon>more_vert</mat-icon>
+            </button>
+            <mat-menu #menu="matMenu" xPosition="before">
+              <button mat-menu-item (click)="openForm(budget)">
+                <mat-icon>edit</mat-icon>{{ 'common.edit' | t }}
+              </button>
+              <button mat-menu-item (click)="remove(budget)">
+                <mat-icon>delete</mat-icon>{{ 'common.delete' | t }}
+              </button>
+            </mat-menu>
+          </header>
+
+          <div class="numbers fm-number">
+            <span class="spent fm-figure">{{ budget.spent | money }}</span>
+            <span class="fm-muted">/ {{ budget.amount | money }}</span>
+          </div>
+
+          <app-progress-bar [value]="budget.spent" [max]="budget.amount" />
+
+          <footer class="fm-muted">
+            <span>{{ 'budgets.used' | t: { percent: percent(budget) } }}</span>
+            @if (budget.remaining >= 0) {
+              <span>{{ 'budgets.left' | t: { amount: (budget.remaining | money) } }}</span>
+            } @else {
+              <span class="fm-expense">{{
+                'budgets.over' | t: { amount: (-budget.remaining | money) }
+              }}</span>
+            }
+          </footer>
+        </article>
+      }
+    </div>
+  }
+</div>

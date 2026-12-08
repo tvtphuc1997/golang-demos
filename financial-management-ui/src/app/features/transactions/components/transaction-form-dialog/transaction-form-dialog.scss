@@ -1,0 +1,107 @@
+.type-toggle {
+  width: 100%;
+
+  mat-button-toggle {
+    flex: 1;
+  }
+
+  .expense.mat-button-toggle-checked {
+    color: var(--fm-expense);
+    background: color-mix(in srgb, var(--fm-expense) 12%, transparent);
+  }
+
+  .income.mat-button-toggle-checked {
+    color: var(--fm-income);
+    background: color-mix(in srgb, var(--fm-income) 12%, transparent);
+  }
+}
+
+.amount input {
+  font-size: 1.4rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.hint {
+  display: flex;
+  align-items: center;
+  gap: var(--fm-space-2);
+  padding: var(--fm-space-3);
+  border-radius: var(--fm-radius-sm);
+  color: var(--fm-warning);
+  background: color-mix(in srgb, var(--fm-warning) 12%, transparent);
+}
+
+.category-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--fm-space-2);
+}
+
+.category-tile {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  min-height: 84px;
+  padding: 10px 4px 8px;
+  border: 1px solid transparent;
+  border-radius: var(--fm-radius-sm);
+  font: inherit;
+  color: var(--fm-text);
+  background: none;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transition:
+    background 160ms var(--fm-ease),
+    border-color 160ms var(--fm-ease);
+
+  .bubble {
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    color: var(--tile-color);
+    background: color-mix(in srgb, var(--tile-color) 16%, transparent);
+    transition:
+      color 160ms var(--fm-ease),
+      background 160ms var(--fm-ease);
+  }
+
+  .label {
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    font-size: 0.74rem;
+    line-height: 1.25;
+    text-align: center;
+    overflow-wrap: anywhere;
+  }
+
+  &.selected {
+    border-color: var(--tile-color);
+    background: color-mix(in srgb, var(--tile-color) 10%, transparent);
+
+    .bubble {
+      color: #fff;
+      background: var(--tile-color);
+    }
+
+    .label {
+      font-weight: 600;
+    }
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--fm-brass);
+    outline-offset: 1px;
+  }
+}
+
+.grid-error {
+  margin: calc(var(--fm-space-2) * -1) 0 0;
+  font-size: 0.75rem;
+  color: var(--mat-sys-error);
+}

@@ -1,0 +1,68 @@
+<app-auth-layout [title]="'auth.registerTitle' | t" [subtitle]="'auth.registerSubtitle' | t">
+  <form class="fm-form" [formGroup]="form" (ngSubmit)="submit()">
+    <mat-form-field>
+      <mat-label>{{ 'auth.name' | t }}</mat-label>
+      <input matInput formControlName="name" autocomplete="name" />
+      <mat-icon matPrefix>person</mat-icon>
+      @if (form.controls.name.hasError('required')) {
+        <mat-error>{{ 'auth.nameRequired' | t }}</mat-error>
+      }
+    </mat-form-field>
+
+    <mat-form-field>
+      <mat-label>{{ 'auth.email' | t }}</mat-label>
+      <input matInput type="email" formControlName="email" autocomplete="email" />
+      <mat-icon matPrefix>mail</mat-icon>
+      @if (form.controls.email.hasError('required')) {
+        <mat-error>{{ 'auth.emailRequired' | t }}</mat-error>
+      } @else if (form.controls.email.hasError('email')) {
+        <mat-error>{{ 'auth.emailInvalid' | t }}</mat-error>
+      }
+    </mat-form-field>
+
+    <mat-form-field>
+      <mat-label>{{ 'auth.password' | t }}</mat-label>
+      <input
+        matInput
+        [type]="hidePassword() ? 'password' : 'text'"
+        formControlName="password"
+        autocomplete="new-password"
+      />
+      <mat-icon matPrefix>lock</mat-icon>
+      <button
+        mat-icon-button
+        matSuffix
+        type="button"
+        (click)="hidePassword.set(!hidePassword())"
+        [attr.aria-label]="(hidePassword() ? 'auth.showPassword' : 'auth.hidePassword') | t"
+      >
+        <mat-icon>{{ hidePassword() ? 'visibility' : 'visibility_off' }}</mat-icon>
+      </button>
+      <mat-hint>{{ 'auth.passwordHint' | t }}</mat-hint>
+      @if (form.controls.password.hasError('required')) {
+        <mat-error>{{ 'auth.passwordRequired' | t }}</mat-error>
+      } @else if (form.controls.password.hasError('minlength')) {
+        <mat-error>{{ 'auth.passwordTooShort' | t }}</mat-error>
+      }
+    </mat-form-field>
+
+    <mat-form-field>
+      <mat-label>{{ 'auth.currency' | t }}</mat-label>
+      <mat-select formControlName="currency">
+        @for (code of currencies; track code) {
+          <mat-option [value]="code">{{ code }} – {{ currencyName(code) }}</mat-option>
+        }
+      </mat-select>
+      <mat-icon matPrefix>payments</mat-icon>
+      <mat-hint>{{ 'auth.currencyHint' | t }}</mat-hint>
+    </mat-form-field>
+
+    <button mat-flat-button type="submit" class="submit" [disabled]="submitting()">
+      {{ (submitting() ? 'auth.registerSubmitting' : 'auth.registerSubmit') | t }}
+    </button>
+
+    <p class="fm-muted switch">
+      {{ 'auth.haveAccount' | t }} <a routerLink="/login">{{ 'auth.login' | t }}</a>
+    </p>
+  </form>
+</app-auth-layout>

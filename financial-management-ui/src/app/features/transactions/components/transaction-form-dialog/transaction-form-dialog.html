@@ -1,0 +1,117 @@
+<h2 mat-dialog-title>{{ (isEdit ? 'transactions.editTitle' : 'transactions.newTitle') | t }}</h2>
+
+<form [formGroup]="form" (ngSubmit)="submit()">
+  <mat-dialog-content>
+    @if (data.accounts().length === 0) {
+      <p class="hint">
+        <mat-icon>info</mat-icon>
+        {{ 'transactions.needAccount' | t }}
+      </p>
+    }
+
+    <div class="fm-form">
+      <mat-button-toggle-group
+        formControlName="type"
+        class="type-toggle"
+        [attr.aria-label]="'transactions.typeLabel' | t"
+        (change)="changeType($event.value)"
+      >
+        <mat-button-toggle value="expense" class="expense">{{
+          'common.expense' | t
+        }}</mat-button-toggle>
+        <mat-button-toggle value="income" class="income">{{
+          'common.income' | t
+        }}</mat-button-toggle>
+      </mat-button-toggle-group>
+
+      @if (handset()) {
+        <div class="category-grid" role="radiogroup" [attr.aria-label]="'common.category' | t">
+          @for (category of categories(); track category.id) {
+            <button
+              type="button"
+              role="radio"
+              class="category-tile"
+              [class.selected]="category.id === form.controls.categoryId.value"
+              [attr.aria-checked]="category.id === form.controls.categoryId.value"
+              [style.--tile-color]="category.color"
+              (click)="pickCategory(category.id)"
+            >
+              <span class="bubble"
+                ><mat-icon>{{ category.icon }}</mat-icon></span
+              >
+              <span class="label">{{ category.name }}</span>
+            </button>
+          }
+        </div>
+        @if (form.controls.categoryId.touched && form.controls.categoryId.hasError('required')) {
+          <p class="grid-error" role="alert">{{ 'common.chooseCategory' | t }}</p>
+        }
+      }
+
+      <mat-form-field class="amount">
+        <mat-label>{{ 'common.amount' | t }}</mat-label>
+        <input
+          #amountInput
+          matInput
+          formControlName="amount"
+          [appMoneyInput]="data.currency"
+          [attr.cdkFocusInitial]="handset() ? null : ''"
+        />
+        <span matTextSuffix>{{ data.currency }}</span>
+        @if (form.controls.amount.invalid) {
+          <mat-error>{{ 'common.amountRequired' | t }}</mat-error>
+        }
+      </mat-form-field>
+
+      <div class="fm-form-row">
+        @if (!handset()) {
+          <mat-form-field>
+            <mat-label>{{ 'common.category' | t }}</mat-label>
+            <mat-select formControlName="categoryId">
+              @for (category of categories(); track category.id) {
+                <mat-option [value]="category.id">
+                  <mat-icon [style.color]="category.color">{{ category.icon }}</mat-icon>
+                  {{ category.name }}
+                </mat-option>
+              }
+            </mat-select>
+            @if (form.controls.categoryId.hasError('required')) {
+              <mat-error>{{ 'common.chooseCategory' | t }}</mat-error>
+            }
+          </mat-form-field>
+        }
+
+        <mat-form-field>
+          <mat-label>{{ 'common.account' | t }}</mat-label>
+          <mat-select formControlName="accountId">
+            @for (account of data.accounts(); track account.id) {
+              <mat-option [value]="account.id">{{ account.name }}</mat-option>
+            }
+          </mat-select>
+          @if (form.controls.accountId.hasError('required')) {
+            <mat-error>{{ 'common.chooseAccount' | t }}</mat-error>
+          }
+        </mat-form-field>
+      </div>
+
+      <mat-form-field>
+        <mat-label>{{ 'common.date' | t }}</mat-label>
+        <input matInput [matDatepicker]="picker" formControlName="date" />
+        <mat-datepicker-toggle matIconSuffix [for]="picker" />
+        <mat-datepicker #picker />
+      </mat-form-field>
+
+      <mat-form-field>
+        <mat-label>{{ 'common.note' | t }}</mat-label>
+        <input matInput formControlName="note" [placeholder]="'common.optional' | t" />
+      </mat-form-field>
+    </div>
+  </mat-dialog-content>
+
+  <mat-dialog-actions align="end">
+    <button mat-button type="button" mat-dialog-close>{{ 'common.cancel' | t }}</button>
+    <button mat-flat-button type="submit" [disabled]="saving() || data.accounts().length === 0">
+      {{ (saving() ? 'common.saving' : 'common.save') | t }}
+    </button>
+  </mat-dialog-actions>
+</form>

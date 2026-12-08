@@ -1,0 +1,10 @@
+<component name="ProjectRunConfigurationManager">
+  <configuration default="false" name="Backend - financial-management-service" type="GoApplicationRunConfiguration" factoryName="Go Application">
+    <module name="golang-demos" />
+    <working_directory value="$PROJECT_DIR$/financial-management-service" />
+    <kind value="PACKAGE" />
+    <package value="financial-management-service/cmd/api" />
+    <directory value="$PROJECT_DIR$" />
+    <method v="2" />
+  </configuration>
+</component>

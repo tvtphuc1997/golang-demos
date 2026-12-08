@@ -1,0 +1,61 @@
+@use '@angular/material' as mat;
+@use 'styles/theme-colors';
+@use 'styles/tokens';
+@use 'styles/base';
+@use 'styles/utilities';
+
+html {
+  color-scheme: light;
+
+  @include mat.theme(
+    (
+      color: (
+        primary: theme-colors.$primary-palette,
+        tertiary: theme-colors.$tertiary-palette,
+        theme-type: color-scheme,
+      ),
+      typography: (
+        plain-family: "'Instrument Sans', system-ui, sans-serif",
+        brand-family: "'Fraunces', Georgia, serif",
+        bold-weight: 600,
+        medium-weight: 500,
+        regular-weight: 400,
+      ),
+      density: 0,
+    )
+  );
+
+  @include mat.button-overrides(
+    (
+      filled-container-color: light-dark(#0f3a46, #9acee1),
+      filled-label-text-color: light-dark(#ffffff, #003542),
+    )
+  );
+
+  @include mat.dialog-overrides(
+    (
+      container-shape: 20px,
+      container-color: var(--fm-card),
+    )
+  );
+  @include mat.menu-overrides(
+    (
+      container-color: var(--fm-card),
+      container-shape: 12px,
+    )
+  );
+  @include mat.select-overrides(
+    (
+      panel-background-color: var(--fm-card),
+    )
+  );
+  @include mat.datepicker-overrides(
+    (
+      calendar-container-background-color: var(--fm-card),
+    )
+  );
+}
+
+html.dark-theme {
+  color-scheme: dark;
+}

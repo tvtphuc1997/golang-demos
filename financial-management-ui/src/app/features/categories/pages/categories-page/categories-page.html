@@ -1,0 +1,57 @@
+<div class="fm-page">
+  <header class="fm-page-header">
+    <div>
+      <h1>{{ 'nav.categories' | t }}</h1>
+      <p>{{ 'categories.subtitle' | t }}</p>
+    </div>
+    <button mat-flat-button (click)="openForm()">
+      <mat-icon>add</mat-icon>
+      {{ 'categories.new' | t }}
+    </button>
+  </header>
+
+  <div class="fm-card panel">
+    <mat-tab-group
+      (selectedIndexChange)="selectTab($event)"
+      mat-stretch-tabs="false"
+      animationDuration="200ms"
+    >
+      @for (tab of tabs; track tab.type) {
+        <mat-tab [label]="tab.label | t" />
+      }
+    </mat-tab-group>
+
+    <div class="content">
+      @if (store.loading() && store.items().length === 0) {
+        <app-skeleton [count]="6" height="52px" />
+      } @else if (visible().length === 0) {
+        <app-empty-state icon="category" [title]="'categories.emptyTitle' | t">
+          <button mat-flat-button (click)="openForm()">{{ 'categories.addOne' | t }}</button>
+        </app-empty-state>
+      } @else {
+        <ul class="list">
+          @for (category of visible(); track category.id) {
+            <li class="row">
+              <app-icon-bubble [icon]="category.icon" [color]="category.color" />
+              <span class="name">{{ category.name }}</span>
+              <button
+                mat-icon-button
+                (click)="openForm(category)"
+                [attr.aria-label]="'categories.editTitle' | t"
+              >
+                <mat-icon>edit</mat-icon>
+              </button>
+              <button
+                mat-icon-button
+                (click)="remove(category)"
+                [attr.aria-label]="'common.delete' | t"
+              >
+                <mat-icon>delete</mat-icon>
+              </button>
+            </li>
+          }
+        </ul>
+      }
+    </div>
+  </div>
+</div>

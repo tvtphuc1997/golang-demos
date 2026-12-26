@@ -1,0 +1,70 @@
+name: Deploy UI to GitHub Pages
+
+on:
+  push:
+    branches: [master]
+    paths:
+      - 'financial-management-ui/**'
+      - '.github/workflows/deploy-ui.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: financial-management-ui
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: financial-management-ui/package-lock.json
+
+      - run: npm ci
+
+      # The backend URL comes from the repository variable API_URL
+      # (Settings → Secrets and variables → Actions → Variables),
+      # e.g. https://finance-api.onrender.com/api/v1
+      - name: Set production API URL
+        env:
+          API_URL: ${{ vars.API_URL }}
+        run: |
+          if [ -z "$API_URL" ]; then
+            echo "::error::Repository variable API_URL is not set"
+            exit 1
+          fi
+          sed -i "s#apiUrl: '.*'#apiUrl: '${API_URL}'#" src/environments/environment.prod.ts
+          cat src/environments/environment.prod.ts
+
+      - name: Build
+        run: npx ng build --base-href "/${{ github.event.repository.name }}/"
+
+      # GitHub Pages has no SPA fallback: serve index.html for unknown routes.
+      - name: Add SPA fallback
+        run: cp dist/financial-management-ui/browser/index.html dist/financial-management-ui/browser/404.html
+
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: financial-management-ui/dist/financial-management-ui/browser
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

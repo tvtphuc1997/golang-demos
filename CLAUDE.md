@@ -2,6 +2,10 @@
 
 This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
 
+## Code style
+
+- Do not add comments to the code (no doc comments, no inline comments), in either the backend or the frontend.
+
 ## Repository shape
 
 A personal finance app split into two independent projects that share no code:

@@ -3,6 +3,7 @@ package category
 import (
 	"github.com/gin-gonic/gin"
 
+	"financial-management-service/internal/platform/crud"
 	"financial-management-service/internal/platform/request"
 	"financial-management-service/internal/platform/response"
 )
@@ -31,50 +32,13 @@ func (h *Handler) List(c *gin.Context) {
 }
 
 func (h *Handler) Create(c *gin.Context) {
-	var req CreateRequest
-	if err := request.BindJSON(c, &req); err != nil {
-		response.Error(c, err)
-		return
-	}
-
-	item, err := h.service.Create(c.Request.Context(), request.UserID(c), req)
-	if err != nil {
-		response.Error(c, err)
-		return
-	}
-	response.Created(c, item)
+	crud.Create(c, h.service.Create)
 }
 
 func (h *Handler) Update(c *gin.Context) {
-	id, err := request.PathID(c, "id")
-	if err != nil {
-		response.Error(c, err)
-		return
-	}
-	var req UpdateRequest
-	if err := request.BindJSON(c, &req); err != nil {
-		response.Error(c, err)
-		return
-	}
-
-	item, err := h.service.Update(c.Request.Context(), request.UserID(c), id, req)
-	if err != nil {
-		response.Error(c, err)
-		return
-	}
-	response.OK(c, item)
+	crud.Update(c, h.service.Update)
 }
 
 func (h *Handler) Delete(c *gin.Context) {
-	id, err := request.PathID(c, "id")
-	if err != nil {
-		response.Error(c, err)
-		return
-	}
-
-	if err := h.service.Delete(c.Request.Context(), request.UserID(c), id); err != nil {
-		response.Error(c, err)
-		return
-	}
-	response.NoContent(c)
+	crud.Delete(c, h.service.Delete)
 }

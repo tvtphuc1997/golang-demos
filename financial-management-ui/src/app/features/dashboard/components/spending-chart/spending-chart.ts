@@ -112,7 +112,7 @@ export class SpendingChart {
       cutout: '72%',
       responsive: true,
       maintainAspectRatio: true,
-      animation: { animateRotate: true, duration: 700 },
+      animation: { animateRotate: true, duration: 200 },
       plugins: {
         tooltip: {
           callbacks: {

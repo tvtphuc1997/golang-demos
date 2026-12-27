@@ -6,6 +6,11 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 - Do not add comments to the code (no doc comments, no inline comments), in either the backend or the frontend.
 
+## Tests
+
+- The project has no unit tests. Do not write any unless asked.
+- After a change, run the backend lint and integration tests and the frontend build. Update an integration test when the behavior it covers changes on purpose.
+
 ## Repository shape
 
 A personal finance app split into two independent projects that share no code:
@@ -22,14 +27,12 @@ MongoDB: `docker compose up -d` (from the repo root).
 Backend (`cd financial-management-service`):
 - Run: `go run ./cmd/api` (needs `.env`: copy `.env.example` and set `JWT_SECRET`). Hot reload: `make dev` (air).
 - Lint: `make lint` (`gofmt -l .` + `go vet ./...`). Format: `make fmt`.
-- Unit tests: `go test ./...`. Single test: `go test ./internal/app -run TestHealthz`.
 - Integration tests (build tag `integration`, need MongoDB at `MONGO_URI` or `localhost:27017`; they skip if it can't be reached): `go test -tags integration ./...`. Each test creates and drops a temporary `finance_it_*` database.
 - Demo data: `go run ./cmd/seed` (demo@example.com / password123; `-reset` to reseed).
 - Manual endpoint checks: `api.http`.
 
 Frontend (`cd financial-management-ui`):
 - `npm install` (`.npmrc` sets `legacy-peer-deps=true` to avoid an npm 10.9 crash), `npm start`, `npm run build`.
-- Tests (Vitest via `@angular/build:unit-test`): `npm test -- --watch=false`. Single file: `npm test -- --watch=false --include src/app/shared/utils/money.spec.ts`.
 
 GoLand run configurations live in `.run/` ("Finance - backend + frontend" starts both).
 
@@ -39,7 +42,7 @@ GoLand run configurations live in `.run/` ("Finance - backend + frontend" starts
 
 Cross-module dependencies: a module declares a small interface in its own `service.go` (e.g. `transaction.AccountChecker`), and `internal/app/services.go` passes in the other module's service or repository. Modules never construct each other.
 
-Adding a module requires changes in several places: `internal/database/indexes.go` (collection and indexes; startup also **drops indexes not listed there**), `app/services.go`, `app/app.go`, `app/router.go`, and both `internal/platform/i18n/locales/{en,vi}.yaml` (a test checks that their keys match).
+Adding a module requires changes in several places: `internal/database/indexes.go` (collection and indexes; startup also **drops indexes not listed there**), `app/services.go`, `app/app.go`, `app/router.go`, and both `internal/platform/i18n/locales/{en,vi}.yaml` (their keys must match; nothing checks this automatically).
 
 Invariants:
 - Money is `int64` minor units, never floats, in both backend and frontend.

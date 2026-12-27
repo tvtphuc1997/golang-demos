@@ -18,7 +18,6 @@ settings. For a production build, set the API address in `src/environments/envir
 |---|---|
 | `npm start` | Dev server with live reload |
 | `npm run build` | Production build into `dist/` |
-| `npm test -- --watch=false` | Unit tests (Vitest) |
 
 > `.npmrc` sets `legacy-peer-deps=true` to avoid an npm 10.9 crash ("reading 'edgesOut'").
 
@@ -47,7 +46,7 @@ src/
                          language-switcher, month-picker, progress-bar, skeleton
       directives/        money-input: amount field with thousands separators of the currency
       pipes/money.pipe   minor units → "50.000 ₫"
-      utils/             money and date helpers (with unit tests)
+      utils/             money and date helpers
     features/
       auth/ dashboard/ accounts/ categories/ transactions/ budgets/
 ```

@@ -60,6 +60,10 @@ func TestSumByPeriodAgainstMongo(t *testing.T) {
 		return out
 	}
 
+	day := sums("day")
+	if day["2026-12-07 expense"] != 100 || day["2026-12-13 expense"] != 50 || day["2026-12-14 income"] != 900 {
+		t.Errorf("daily sums = %v", day)
+	}
 	week := sums("week")
 	if week["2026-12-07 expense"] != 150 || week["2026-12-14 income"] != 900 || week["2026-11-30 expense"] != 7 {
 		t.Errorf("weekly sums = %v", week)

@@ -16,8 +16,13 @@ const (
 	PeriodYear  = "year"
 )
 
+var bucketUnit = map[string]string{
+	PeriodWeek:  "day",
+	PeriodMonth: "month",
+	PeriodYear:  "year",
+}
+
 var bucketCount = map[string]int{
-	PeriodWeek:  12,
 	PeriodMonth: 12,
 	PeriodYear:  5,
 }
@@ -38,7 +43,7 @@ func (s *service) Trend(ctx context.Context, userID bson.ObjectID, month, period
 	from := starts[0]
 	to := addBuckets(starts[len(starts)-1], period, 1)
 
-	totals, err := s.stats.SumByPeriod(ctx, userID, from, to, period)
+	totals, err := s.stats.SumByPeriod(ctx, userID, from, to, bucketUnit[period])
 	if err != nil {
 		return nil, err
 	}
@@ -84,8 +89,11 @@ func trendAnchor(month string, now time.Time) (time.Time, error) {
 }
 
 func bucketStarts(anchor time.Time, period string) []time.Time {
-	count := bucketCount[period]
 	last := bucketStart(anchor, period)
+	count := bucketCount[period]
+	if period == PeriodWeek {
+		count = daysSinceMonday(last) + 1
+	}
 
 	starts := make([]time.Time, count)
 	for i := range count {
@@ -94,13 +102,15 @@ func bucketStarts(anchor time.Time, period string) []time.Time {
 	return starts
 }
 
+func daysSinceMonday(day time.Time) int {
+	return (int(day.Weekday()) + 6) % 7
+}
+
 func bucketStart(t time.Time, period string) time.Time {
 	y, m, d := t.UTC().Date()
 	switch period {
 	case PeriodWeek:
-		day := time.Date(y, m, d, 0, 0, 0, 0, time.UTC)
-		daysSinceMonday := (int(day.Weekday()) + 6) % 7
-		return day.AddDate(0, 0, -daysSinceMonday)
+		return time.Date(y, m, d, 0, 0, 0, 0, time.UTC)
 	case PeriodYear:
 		return time.Date(y, time.January, 1, 0, 0, 0, 0, time.UTC)
 	default:
@@ -111,7 +121,7 @@ func bucketStart(t time.Time, period string) time.Time {
 func addBuckets(start time.Time, period string, n int) time.Time {
 	switch period {
 	case PeriodWeek:
-		return start.AddDate(0, 0, 7*n)
+		return start.AddDate(0, 0, n)
 	case PeriodYear:
 		return start.AddDate(n, 0, 0)
 	default:

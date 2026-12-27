@@ -38,6 +38,7 @@ export const en = {
     actions: 'Actions',
     previousMonth: 'Previous month',
     nextMonth: 'Next month',
+    chooseMonth: 'Choose month',
   },
   errors: {
     generic: 'Something went wrong. Please try again.',
@@ -105,7 +106,7 @@ export const en = {
     totalBalance: 'Total balance',
     net: 'Net this month',
     savedShare: '{percent}% of income saved',
-    trendTitle: 'Income vs expenses',
+    trendTitle: 'Spending over time',
     trendPeriod: 'Chart period',
     weeks: 'Weeks',
     months: 'Months',

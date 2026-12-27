@@ -66,7 +66,7 @@ export class TransactionFormDialog {
   protected readonly step = currencyStep(this.data.currency);
   protected readonly saving = signal(false);
   protected readonly handset = mediaQuery(PHONE);
-  private readonly amountInput = viewChild<ElementRef<HTMLInputElement>>('amountInput');
+  private readonly noteInput = viewChild<ElementRef<HTMLInputElement>>('noteInput');
 
   protected readonly form = inject(NonNullableFormBuilder).group({
     type: [this.existing?.type ?? ('expense' as FlowType)],
@@ -103,8 +103,8 @@ export class TransactionFormDialog {
     const control = this.form.controls.categoryId;
     control.setValue(id);
     control.markAsTouched();
-    if (this.form.controls.amount.value === null) {
-      this.amountInput()?.nativeElement.focus();
+    if (!this.isEdit && !this.form.controls.note.value) {
+      this.noteInput()?.nativeElement.focus();
     }
   }
 

@@ -80,9 +80,7 @@ rerun the compound (Ctrl+F5) or only the backend configuration.
 ## Tests
 
 ```bash
-cd financial-management-service && go test ./...                     # unit tests
-cd financial-management-service && go test -tags integration ./...   # + tests against MongoDB
-cd financial-management-ui && npm test -- --watch=false
+cd financial-management-service && go test -tags integration ./...   # tests against MongoDB
 ```
 
 Integration tests create a temporary `finance_it_*` database and drop it when they finish.

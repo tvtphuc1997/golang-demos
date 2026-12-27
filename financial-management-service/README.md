@@ -19,8 +19,7 @@ Check it with `GET http://localhost:8080/healthz`. To try every endpoint by hand
 | `make dev` | Run with hot reload (`go install github.com/air-verse/air@latest`) |
 | `make build` | Build `bin/api` |
 | `make lint` | `gofmt -l` + `go vet` |
-| `go test ./...` | Unit tests (no database needed) |
-| `go test -tags integration ./...` | Also run the tests against MongoDB (each uses a temporary database) |
+| `go test -tags integration ./...` | Run the tests against MongoDB (each uses a temporary database) |
 
 ## Configuration (`.env`)
 
@@ -75,7 +74,7 @@ interface in its own `service.go` (for example `transaction.AccountChecker`), an
 2. Add the collection name and its indexes in `internal/database/indexes.go`.
 3. Create the repository and service in `internal/app/services.go`, and the handler in `internal/app/app.go`.
 4. Add the handler to `handlers` and call `RegisterRoutes` in `internal/app/router.go`.
-5. Put its error messages in both `internal/platform/i18n/locales/*.yaml` files (a test checks they match).
+5. Put its error messages in both `internal/platform/i18n/locales/*.yaml` files (their keys must match).
 
 ## Languages
 

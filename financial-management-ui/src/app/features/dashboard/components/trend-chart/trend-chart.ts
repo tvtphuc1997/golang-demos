@@ -10,13 +10,11 @@ import { TrendPeriod, TrendPoint } from '../../dashboard.model';
 
 const PALETTE = {
   light: {
-    income: '47, 122, 76',
     expense: '176, 58, 46',
     text: '#746e63',
     grid: 'rgba(60, 42, 10, 0.07)',
   },
   dark: {
-    income: '116, 198, 157',
     expense: '239, 143, 127',
     text: '#9a958b',
     grid: 'rgba(255, 255, 255, 0.06)',
@@ -47,13 +45,10 @@ function bucketLabel(start: string, period: TrendPeriod, locale: string): string
   imports: [BaseChartDirective, TranslatePipe],
   template: `
     <div class="legend">
-      <span class="item">
-        <span class="dot income"></span>{{ 'common.income' | t }}
-        <strong class="fm-number">{{ format(totals().income) }}</strong>
-      </span>
+      <span>{{ current().label }}</span>
       <span class="item">
         <span class="dot expense"></span>{{ 'common.expenses' | t }}
-        <strong class="fm-number">{{ format(totals().expense) }}</strong>
+        <strong class="fm-number">{{ format(current().expense) }}</strong>
       </span>
     </div>
     <div class="chart">
@@ -86,9 +81,6 @@ function bucketLabel(start: string, period: TrendPeriod, locale: string): string
       height: 10px;
       border-radius: 50%;
     }
-    .dot.income {
-      background: var(--fm-income);
-    }
     .dot.expense {
       background: var(--fm-expense);
     }
@@ -109,12 +101,21 @@ export class TrendChart {
 
   private readonly palette = computed(() => (this.dark() ? PALETTE.dark : PALETTE.light));
 
-  protected readonly totals = computed(() =>
-    this.points().reduce(
-      (sum, p) => ({ income: sum.income + p.income, expense: sum.expense + p.expense }),
-      { income: 0, expense: 0 },
-    ),
+  private readonly labels = computed(() =>
+    this.points().map((p) => bucketLabel(p.start, this.period(), this.i18n.locale())),
   );
+
+  protected readonly current = computed(() => {
+    const labels = this.labels();
+    const last = labels.at(-1) ?? '';
+    if (this.period() !== 'week') {
+      return { label: last, expense: this.points().at(-1)?.expense ?? 0 };
+    }
+    return {
+      label: labels.length > 1 ? `${labels[0]} – ${last}` : last,
+      expense: this.points().reduce((sum, p) => sum + p.expense, 0),
+    };
+  });
 
   protected readonly data = computed<ChartConfiguration<'line'>['data']>(() => {
     const colors = this.palette();
@@ -127,31 +128,17 @@ export class TrendChart {
       borderWidth: 2.5,
       pointRadius: 3,
       pointHoverRadius: 6,
+      fill: false,
     });
 
     return {
-      labels: this.points().map((p) => bucketLabel(p.start, this.period(), this.i18n.locale())),
+      labels: this.labels(),
       datasets: [
-        {
-          ...line(
-            this.i18n.t('common.income'),
-            this.points().map((p) => p.income),
-            colors.income,
-          ),
-          fill: {
-            target: '+1',
-            above: `rgba(${colors.income}, 0.14)`,
-            below: `rgba(${colors.expense}, 0.14)`,
-          },
-        },
-        {
-          ...line(
-            this.i18n.t('common.expenses'),
-            this.points().map((p) => p.expense),
-            colors.expense,
-          ),
-          fill: false,
-        },
+        line(
+          this.i18n.t('common.expenses'),
+          this.points().map((p) => p.expense),
+          colors.expense,
+        ),
       ],
     };
   });
@@ -163,7 +150,7 @@ export class TrendChart {
       responsive: true,
       maintainAspectRatio: false,
       interaction: { mode: 'index', intersect: false },
-      animation: { duration: 600 },
+      animation: { duration: 200 },
       plugins: {
         legend: { display: false },
         tooltip: {

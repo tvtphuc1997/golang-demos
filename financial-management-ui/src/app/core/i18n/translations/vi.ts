@@ -40,6 +40,7 @@ export const vi: Translations = {
     actions: 'Thao tác',
     previousMonth: 'Tháng trước',
     nextMonth: 'Tháng sau',
+    chooseMonth: 'Chọn tháng',
   },
   errors: {
     generic: 'Đã có lỗi xảy ra. Vui lòng thử lại.',
@@ -108,7 +109,7 @@ export const vi: Translations = {
     totalBalance: 'Tổng số dư',
     net: 'Còn lại tháng này',
     savedShare: 'Đã tiết kiệm {percent}% thu nhập',
-    trendTitle: 'Thu nhập và chi tiêu',
+    trendTitle: 'Chi tiêu theo thời gian',
     trendPeriod: 'Khoảng thời gian của biểu đồ',
     weeks: 'Tuần',
     months: 'Tháng',

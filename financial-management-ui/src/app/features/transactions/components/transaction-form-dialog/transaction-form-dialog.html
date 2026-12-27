@@ -50,17 +50,22 @@
 
       <mat-form-field>
         <mat-label>{{ 'common.note' | t }}</mat-label>
-        <input matInput formControlName="note" [placeholder]="'common.optional' | t" />
+        <input
+          #noteInput
+          matInput
+          formControlName="note"
+          [placeholder]="'common.optional' | t"
+          [attr.cdkFocusInitial]="!handset() && !isEdit ? '' : null"
+        />
       </mat-form-field>
 
       <mat-form-field class="amount">
         <mat-label>{{ 'common.amount' | t }}</mat-label>
         <input
-          #amountInput
           matInput
           formControlName="amount"
           [appMoneyInput]="data.currency"
-          [attr.cdkFocusInitial]="handset() ? null : ''"
+          [attr.cdkFocusInitial]="!handset() && isEdit ? '' : null"
         />
         <span matTextSuffix>{{ data.currency }}</span>
         @if (form.controls.amount.invalid) {

@@ -126,7 +126,7 @@ DELETE /budgets/:id
 
 GET    /dashboard?month=2026-12    -> totals, spending by category, recent transactions
 GET    /dashboard/trend?month=2026-12&period=week|month|year
-                                   -> income & expenses per bucket (12 weeks, 12 months or 5 years)
+                                   -> income & expenses per bucket (days of the current week up to today, 12 months or 5 years)
 ```
 
 Every endpoint except `/healthz`, `/auth/register` and `/auth/login` requires a JWT.
@@ -456,7 +456,7 @@ export class TransactionsStore {
 
 ### Screens
 1. **Login / Register**
-2. **Dashboard**: total balance, income and expense for the month, an income-vs-expenses line chart (weeks / months / years), spending donut chart, the 5 most recent transactions
+2. **Dashboard**: total balance, income and expense for the month, an expenses line chart (each day of the current week / 12 months / 5 years), spending donut chart, the 5 most recent transactions
 3. **Transactions**: month picker, filters, list grouped by day, add/edit dialog
 4. **Accounts**: cards showing balances, add/edit dialog
 5. **Categories**: income and expense tabs
